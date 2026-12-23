@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en-ZA" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portuguese Clubhouse Grill | Oakdene, Johannesburg South</title>
+<meta name="description" content="Flame-grilled Portuguese cuisine, seafood and private functions at 1B Short Street, Oakdene. Book or order on WhatsApp.">
+<meta name="theme-color" content="#141312">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{coal:'#141312',terra:'#9A3412',peri:'#B91C1C',gold:'#B45309',cream:'#FAF7F2',line:'#E5DFD5'},fontFamily:{serif:['"Playfair Display"','Georgia','serif'],sans:['"Plus Jakarta Sans"','system-ui','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+@layer components{
+ .wrap{@apply max-w-6xl mx-auto px-5}
+ .h2{@apply font-serif font-bold text-3xl md:text-5xl leading-tight}
+ .btn{@apply inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-lg font-bold text-center}
+ .field{@apply block w-full min-h-[48px] mt-1 rounded-lg border border-line bg-white px-3 text-base text-coal}
+}
+section[id]{scroll-margin-top:8rem}
+.tiles{height:12px;background:repeating-linear-gradient(45deg,#B91C1C 0 12px,#B45309 12px 24px,#141312 24px 36px)}
+:focus-visible{outline:3px solid #B45309;outline-offset:2px}
+dialog::backdrop{background:rgba(20,19,18,.75)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="bg-cream text-coal font-sans antialiased pb-24 md:pb-0">
+
+<header class="sticky top-0 z-30 bg-coal text-cream">
+ <div class="wrap flex items-center justify-between gap-3 py-3">
+  <a href="#top" class="leading-tight"><span class="block font-serif font-bold text-sm sm:text-xl">PORTUGUESE CLUBHOUSE GRILL</span><span class="text-xs text-amber-300">Oakdene • Johannesburg South</span></a>
+  <a href="#book" class="btn bg-peri text-white text-sm shrink-0 !px-3">Reserve / Order</a>
+ </div>
+ <nav class="wrap flex justify-between md:justify-center md:gap-10 text-sm font-medium border-t border-white/10">
+  <a href="#menu" class="py-3">Menu</a><a href="#book" data-tab="table" class="py-3">Book a Table</a><a href="#book" data-tab="function" class="py-3">Functions</a><a href="#visit" class="py-3">Visit Us</a>
+ </nav>
+</header>
+
+<main id="top">
+<section class="relative bg-coal text-cream">
+ <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1400&q=70" alt="" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" onerror="this.remove()">
+ <div class="absolute inset-0 bg-gradient-to-t from-coal via-coal/85 to-coal/60"></div>
+ <div class="wrap relative py-20 md:py-32">
+  <p class="inline-block border border-amber-400/60 text-amber-200 rounded-full px-4 py-2 text-xs font-bold tracking-wide">4.5 STARS ON GOOGLE (554+ REVIEWS) • OAKDENE, JOHANNESBURG SOUTH</p>
+  <h1 class="font-serif font-extrabold text-[clamp(2.25rem,8vw,4.5rem)] leading-[1.08] max-w-4xl mt-6">Authentic Flame-Grilled Portuguese Cuisine, Seafood &amp; Live Atmosphere in Oakdene.</h1>
+  <p class="text-lg text-stone-200 max-w-2xl mt-5">Signature beef espetadas, peri-peri chicken, seafood platters, live music nights and private functions.</p>
+  <div class="flex flex-col sm:flex-row gap-3 mt-8">
+   <a href="#book" data-tab="table" class="btn bg-peri text-white">Book a Table on WhatsApp</a>
+   <a href="#menu" class="btn border border-cream/70">Order Takeaway on WhatsApp</a>
+  </div>
+ </div>
+</section>
+<div class="tiles" aria-hidden="true"></div>
+
+<section id="menu" class="py-16">
+ <div class="wrap">
+  <h2 class="h2">From the flame</h2>
+  <p class="text-stone-600 mt-2">Add dishes to your bag and send the order for collection. Prices are a guide and are confirmed on WhatsApp.</p>
+  <div id="tabs" class="flex gap-2 overflow-x-auto py-4 mt-3" role="group" aria-label="Menu categories"></div>
+  <div id="menuList" class="grid md:grid-cols-2 gap-x-12"></div>
+ </div>
+</section>
+
+<section id="book" class="bg-coal text-cream py-16">
+ <div class="wrap max-w-3xl">
+  <h2 class="h2">Book a table or plan a function</h2>
+  <div class="bg-cream text-coal rounded-2xl p-5 md:p-8 mt-7">
+   <div class="grid grid-cols-2 gap-2 mb-5" role="group" aria-label="Enquiry type">
+    <button type="button" data-tab="table" class="tab btn border border-coal text-sm">Table Booking</button>
+    <button type="button" data-tab="function" class="tab btn border border-coal text-sm">Functions &amp; Events</button>
+   </div>
+
+   <form id="tableForm" class="grid gap-4">
+    <label class="font-medium">Guest name<input name="guest" required autocomplete="name" class="field"></label>
+    <div class="grid grid-cols-2 gap-3">
+     <label class="font-medium min-w-0">Date<input name="date" type="date" required class="field"></label>
+     <label class="font-medium min-w-0">Time<select name="time" required class="field"></select></label>
+    </div>
+    <label class="font-medium">Party size<select name="size" class="field"><option>2</option><option>4</option><option>6</option><option>8</option><option>10+</option></select></label>
+    <label class="font-medium">Seating or occasion notes<textarea name="notes" rows="2" class="field py-2"></textarea></label>
+    <button data-to="27827227729" class="btn bg-peri text-white">Send booking on WhatsApp</button>
+    <div class="grid grid-cols-2 gap-2">
+     <button data-to="27749207171" class="btn border border-terra text-terra text-sm">Send to Brad<br>074 920 7171</button>
+     <button data-to="27824415673" class="btn border border-terra text-terra text-sm">Send to Neil<br>082 441 5673</button>
+    </div>
+   </form>
+
+   <form id="functionForm" class="grid gap-4" hidden>
+    <p>Birthday celebrations, corporate lunches, live music nights and private functions in Oakdene.</p>
+    <label class="font-medium">Your name<input name="guest" required autocomplete="name" class="field"></label>
+    <label class="font-medium">Event type<select name="type" class="field"><option>Birthday celebration</option><option>Corporate lunch</option><option>Live music night</option><option>Private function</option><option>Year-end gathering</option></select></label>
+    <div class="grid grid-cols-2 gap-3">
+     <label class="font-medium min-w-0">Preferred date<input name="date" type="date" required class="field"></label>
+     <label class="font-medium min-w-0">Guests<input name="count" type="number" min="1" inputmode="numeric" required class="field"></label>
+    </div>
+    <label class="font-medium">Details<textarea name="notes" rows="3" class="field py-2"></textarea></label>
+    <div class="grid sm:grid-cols-2 gap-2">
+     <button data-to="27749207171" class="btn bg-peri text-white">Send to Brad</button>
+     <button data-to="27824415673" class="btn bg-coal text-cream">Send to Neil</button>
+    </div>
+   </form>
+   <p class="text-sm text-stone-600 mt-4">Your booking is confirmed once the team replies.</p>
+  </div>
+ </div>
+</section>
+
+<section class="wrap py-16">
+ <h2 class="h2">Why locals choose the Clubhouse</h2>
+ <div class="grid md:grid-cols-3 gap-4 mt-8">
+  <article class="bg-white border border-line border-t-4 border-t-peri rounded-xl p-6"><h3 class="font-serif font-bold text-2xl">Authentic Portuguese Grill</h3><p class="mt-2">Flame-grilled espetadas, peri-peri specialties and fresh seafood prepared to order.</p></article>
+  <article class="bg-white border border-line border-t-4 border-t-gold rounded-xl p-6"><h3 class="font-serif font-bold text-2xl">Vibrant Oakdene Atmosphere</h3><p class="mt-2">Open late Monday to Saturday until midnight, with live entertainment and a welcoming clubhouse bar.</p></article>
+  <article class="bg-white border border-line border-t-4 border-t-terra rounded-xl p-6"><h3 class="font-serif font-bold text-2xl">Functions &amp; Group Dining</h3><p class="mt-2">Flexible group setups for birthdays, celebrations and year-end gatherings.</p></article>
+ </div>
+</section>
+
+<section id="visit" class="bg-white border-t border-line py-16">
+ <div class="wrap grid md:grid-cols-2 gap-10">
+  <div>
+   <h2 class="h2">Visit us</h2>
+   <p id="status" class="inline-block rounded-full px-4 py-2 mt-5 font-bold text-white" role="status"></p>
+   <address class="not-italic text-lg mt-5">1B Short St, Oakdene, Johannesburg, 2190</address>
+   <div class="grid sm:grid-cols-2 gap-3 mt-6">
+    <a class="btn bg-coal text-cream sm:col-span-2" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Portuguese+Clubhouse+Grill+1B+Short+St+Oakdene+Johannesburg">Open in Google Maps</a>
+    <a class="btn border border-coal" href="tel:+27827227729">Call 082 722 7729</a>
+    <a class="btn border border-coal" target="_blank" rel="noopener" href="https://wa.me/27827227729">WhatsApp us</a>
+   </div>
+  </div>
+  <table class="w-full text-left self-start"><caption class="font-serif font-bold text-2xl text-left mb-2">Opening hours</caption>
+   <tbody class="divide-y divide-line">
+    <tr><th class="py-3 font-medium">Monday – Friday</th><td class="text-right">12:00 – 00:00</td></tr>
+    <tr><th class="py-3 font-medium">Saturday</th><td class="text-right">11:00 – 00:00</td></tr>
+    <tr><th class="py-3 font-medium">Sunday</th><td class="text-right">Closed</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+</main>
+
+<footer class="bg-coal text-cream text-center text-sm px-5 py-8">
+ <p class="font-serif text-xl">Portuguese Clubhouse Grill</p>
+ <p class="mt-1">Authentic Portuguese Flame-Grilled Cuisine, Seafood &amp; Events in Oakdene</p>
+ <a href="https://www.instagram.com/clubhousegrilljoburg/" target="_blank" rel="noopener" class="inline-block py-3 underline">@clubhousegrilljoburg</a>
+</footer>
+
+<button id="bagBar" type="button" hidden class="fixed z-30 left-3 right-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] md:left-auto md:right-6 md:bottom-6 btn bg-gold text-white shadow-xl"></button>
+
+<div class="md:hidden fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 bg-cream border-t border-line px-3 pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))]">
+ <a href="tel:+27827227729" class="btn border border-coal text-sm !px-2">Call 082 722 7729</a>
+ <a href="https://wa.me/27827227729?text=Hi%20Clubhouse%20Grill%2C%20I%20would%20like%20to%20book%20or%20order" target="_blank" rel="noopener" class="btn bg-peri text-white text-sm !px-2">WhatsApp Book / Order</a>
+</div>
+
+<dialog id="bag" aria-labelledby="bagTitle" class="w-full max-w-lg m-0 mt-auto mx-auto max-h-[90dvh] rounded-t-2xl bg-cream text-coal p-5">
+ <div class="flex justify-between items-center"><h2 id="bagTitle" class="font-serif font-bold text-2xl">Takeaway bag</h2><button type="button" id="closeBag" class="btn border border-line">Close</button></div>
+ <ul id="bagItems" class="divide-y divide-line my-3"></ul>
+ <p class="flex justify-between text-xl font-bold border-t border-coal py-3"><span>Total</span><span id="total"></span></p>
+ <form id="orderForm" class="grid gap-3">
+  <label class="font-medium">Collection name<input name="who" required autocomplete="name" class="field"></label>
+  <label class="font-medium">Notes (heat level, sides, collection time)<textarea name="notes" rows="2" class="field py-2"></textarea></label>
+  <button class="btn bg-peri text-white">Send Takeaway Order via WhatsApp</button>
+ </form>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const send=(to,text)=>window.open(`https://wa.me/${to}?text=${encodeURIComponent(text)}`,'_blank','noopener');
+
+/* EDIT PRICES HERE: name:price, separated by | */
+const cats=['Petiscos & Starters','Flame-Grilled Mains','Seafood & Platters','Desserts'];
+const data=[
+'Portuguese Chicken Livers in Peri-Peri Cream Sauce:89|Flame-Grilled Chourico:95|Beef Trinchado & Portuguese Roll:105|Grilled Calamari Starter:92|Garlic & Herb Portuguese Rolls:32',
+'Signature Beef Espetada:185|Full Flame-Grilled Peri-Peri Chicken:179|Half Peri-Peri Chicken:109|Pork Ribs 500g:175|Prego Steak Roll & Chips:95',
+'Seafood Platter for Two:365|Grilled Queen Prawns & Lemon Butter:195|Grilled Calamari Tubes Main:158|Kingklip & Peri-Peri Garlic Sauce:169',
+'Traditional Pastel de Nata 2pc:48|Chocolate Mousse:55'];
+const items=data.flatMap((s,c)=>s.split('|').map(x=>{const [n,p]=x.split(':');return{n,p:+p,c}}));
+const qty={};
+
+function showMenu(f){
+ $('menuList').innerHTML=items.map((m,i)=>f<0||m.c===f?`<div class="flex items-center gap-3 border-b border-line py-3">
+ <p class="flex-1 font-medium">${m.n}<span class="block text-terra font-bold">R${m.p}</span></p>
+ <button type="button" data-add="${i}" aria-label="Add ${m.n}" class="btn border border-terra text-terra">+ Add</button></div>`:'').join('');
+ $('tabs').innerHTML=['All',...cats].map((c,i)=>`<button type="button" data-f="${i-1}" aria-pressed="${i-1===f}" class="btn shrink-0 text-sm border ${i-1===f?'bg-coal text-cream border-coal':'border-line bg-white'}">${c}</button>`).join('');
+}
+function totals(){
+ let n=0,t=0;
+ for(const i in qty){n+=qty[i];t+=qty[i]*items[i].p}
+ return{n,t};
+}
+function renderBag(){
+ const {n,t}=totals();
+ $('bagItems').innerHTML=Object.keys(qty).map(i=>`<li class="flex items-center gap-2 py-3"><p class="flex-1">${items[i].n}<span class="block font-bold">R${items[i].p*qty[i]}</span></p>
+ <button type="button" data-q="${i}" data-d="-1" aria-label="Remove one ${items[i].n}" class="w-11 h-11 rounded-full border border-line text-xl">−</button><span class="w-6 text-center">${qty[i]}</span>
+ <button type="button" data-q="${i}" data-d="1" aria-label="Add one ${items[i].n}" class="w-11 h-11 rounded-full border border-line text-xl">+</button></li>`).join('');
+ $('total').textContent='R'+t;
+ $('bagBar').textContent=`View order: ${n} item${n===1?'':'s'} • R${t}`;
+ $('bagBar').hidden=!n;
+ document.body.style.paddingBottom=n?'10rem':'';
+ if(!n&&$('bag').open)$('bag').close();
+}
+function change(i,d){qty[i]=(qty[i]||0)+d;if(qty[i]<1)delete qty[i];renderBag()}
+
+$('tabs').onclick=e=>{const b=e.target.closest('[data-f]');if(b)showMenu(+b.dataset.f)};
+$('menuList').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;change(b.dataset.add,1);b.textContent='Added';setTimeout(()=>b.textContent='+ Add',900)};
+$('bagItems').onclick=e=>{const b=e.target.closest('[data-q]');if(b)change(b.dataset.q,+b.dataset.d)};
+$('bagBar').onclick=()=>$('bag').showModal();
+$('closeBag').onclick=()=>$('bag').close();
+$('orderForm').onsubmit=e=>{
+ e.preventDefault();
+ const f=e.target,{n,t}=totals();
+ if(!n)return;
+ const lines=Object.keys(qty).map(i=>`${qty[i]} x ${items[i].n} - R${qty[i]*items[i].p}`).join('\n');
+ send('27827227729',`TAKEAWAY ORDER - Portuguese Clubhouse Grill\nCollection name: ${f.who.value}\n\n${lines}\n\nTotal (guide): R${t}\nNotes: ${f.notes.value||'None'}`);
+};
+
+function setTab(name){
+ $('tableForm').hidden=name!=='table';
+ $('functionForm').hidden=name!=='function';
+ document.querySelectorAll('.tab').forEach(b=>{
+  const on=b.dataset.tab===name;
+  b.setAttribute('aria-pressed',on);
+  b.classList.toggle('bg-coal',on);
+  b.classList.toggle('text-cream',on);
+ });
+}
+document.querySelectorAll('a[data-tab],.tab').forEach(el=>el.addEventListener('click',()=>setTab(el.dataset.tab)));
+
+/* Minutes after midnight, Sunday first. SAST is UTC+2 all year. */
+const hours=[null,[720,1440],[720,1440],[720,1440],[720,1440],[720,1440],[660,1440]];
+const sast=()=>new Date(Date.now()+72e5);
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const today=()=>sast().toISOString().slice(0,10);
+
+function status(){
+ const d=sast(),day=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes(),h=hours[day];
+ const open=h&&m>=h[0];
+ let text='Open Now';
+ if(!open){
+  if(h)text=`Closed (Opens today ${hm(h[0])})`;
+  else text='Closed (Opens Mon 12:00)';
+ }
+ $('status').textContent=text;
+ $('status').className=`inline-block rounded-full px-4 py-2 mt-5 font-bold text-white ${open?'bg-emerald-700':'bg-peri'}`;
+}
+
+const tf=$('tableForm'),ff=$('functionForm');
+tf.date.min=ff.date.min=today();
+function slots(){
+ const now=sast(),v=tf.date.value||today(),h=hours[new Date(v+'T00:00:00Z').getUTCDay()];
+ let out='';
+ if(h)for(let m=h[0];m<=h[1]-60;m+=30)
+  if(v!==today()||m>now.getUTCHours()*60+now.getUTCMinutes())out+=`<option>${hm(m)}</option>`;
+ tf.time.innerHTML=out||`<option value="">${h?'No times left today':'Closed on Sundays'}</option>`;
+}
+tf.date.onchange=slots;
+
+tf.onsubmit=e=>{
+ e.preventDefault();
+ send(e.submitter?.dataset.to||'27827227729',`TABLE BOOKING - Portuguese Clubhouse Grill\nName: ${tf.guest.value}\nDate: ${tf.date.value}\nTime: ${tf.time.value}\nParty size: ${tf.size.value}\nNotes: ${tf.notes.value||'None'}`);
+};
+ff.date.onchange=()=>ff.date.setCustomValidity(new Date(ff.date.value+'T00:00:00Z').getUTCDay()===0?'We are closed on Sundays. Please pick another date.':'');
+ff.onsubmit=e=>{
+ e.preventDefault();
+ send(e.submitter?.dataset.to||'27749207171',`FUNCTION ENQUIRY - Portuguese Clubhouse Grill\nName: ${ff.guest.value}\nEvent: ${ff.type.value}\nDate: ${ff.date.value}\nGuests: ${ff.count.value}\nDetails: ${ff.notes.value||'None'}`);
+};
+
+showMenu(-1);renderBag();setTab('table');slots();status();setInterval(status,60000);
+</script>
+</body>
+</html>
